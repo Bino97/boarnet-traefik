@@ -1,0 +1,24 @@
+# Plugin manifest consumed by the Traefik plugin catalog
+# (https://plugins.traefik.io/).
+
+displayName: BoarNet Edge Reporter
+type: middleware
+iconPath: .assets/icon.svg
+
+import: github.com/Bino97/boarnet-traefik
+
+summary: |
+  Correlates your site's incoming traffic against the BoarNet
+  threat-intelligence network. Runs purely out-of-band — zero added
+  request latency. Reports sightings of known-bad IPs back to BoarNet
+  so your edge becomes a contributing sensor. Does NOT block traffic;
+  pairs cleanly with blocking plugins like CrowdSec.
+
+testData:
+  ingestURL: https://www.boarnet.io/api/v1
+  token: bn_demo_token_placeholder_do_not_use
+  edgeID: example-edge-01
+  flushIntervalSeconds: 30
+  cacheTTLSeconds: 60
+  cacheSize: 100000
+  queueSize: 10000
